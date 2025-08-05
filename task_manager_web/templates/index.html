@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <!-- Form to add a new task -->
+  <form method="post" class="task-form">
+    <input type="text" name="title" placeholder="Enter task title" required>
+    <button type="submit">Add Task</button>
+  </form>
+
+  <!-- Display tasks -->
+  {% if tasks %}
+    <ul class="task-list">
+      {% for task_id, task in tasks.items() %}
+        <li class="task-item {{ 'completed' if task['status'] == 'complete' else '' }}">
+          <span class="task-title">{{ task['title'] }}</span>
+          <span class="task-status">{{ task['status'] }}</span>
+          <div class="actions">
+            {% if task['status'] != 'complete' %}
+              <a href="{{ url_for('complete_task', task_id=task_id) }}">Complete</a>
+            {% endif %}
+            <a href="{{ url_for('delete_task', task_id=task_id) }}" class="delete">Delete</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No tasks.</p>
+  {% endif %}
+{% endblock %}
